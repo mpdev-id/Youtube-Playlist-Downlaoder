@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YT Playlist Downloader</title>
-    <meta name="description" content="Download YouTube playlists - per video control with HD quality">
+    <title>YT Downloader</title>
+    <meta name="description" content="Download YouTube playlist atau single video langsung ke browser">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         *{margin:0;padding:0;box-sizing:border-box}
@@ -13,102 +13,73 @@
             --border:rgba(255,255,255,0.05);--border-h:rgba(255,255,255,0.1);
             --t1:#eaeaf2;--t2:#8888a0;--t3:#4a4a60;
             --accent:#6366f1;--accent2:#818cf8;
-            --green:#22c55e;--yellow:#eab308;--red:#ef4444;--purple:#a78bfa;--cyan:#22d3ee;
+            --green:#22c55e;--yellow:#eab308;--red:#ef4444;--cyan:#22d3ee;
         }
         body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh}
         body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 25% 15%,rgba(99,102,241,.06),transparent 55%),radial-gradient(ellipse at 75% 85%,rgba(139,92,246,.04),transparent 55%);pointer-events:none;z-index:-1}
 
-        .wrap{max-width:720px;margin:0 auto;padding:36px 16px 28px}
+        .wrap{max-width:680px;margin:0 auto;padding:36px 16px 40px}
 
-        /* Header */
         .hdr{text-align:center;margin-bottom:28px}
         .logo{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:13px;font-size:22px;margin-bottom:10px;box-shadow:0 6px 28px rgba(99,102,241,.25)}
         .hdr h1{font-size:24px;font-weight:800;letter-spacing:-.4px;background:linear-gradient(135deg,#eaeaf2 30%,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
         .hdr p{color:var(--t2);font-size:13px;margin-top:3px}
 
-        /* Card */
+        .badge-info{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.15);border-radius:20px;font-size:11px;color:var(--cyan);margin-top:8px}
+
         .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;backdrop-filter:blur(20px);margin-bottom:14px}
 
-        /* Input */
         .lbl{display:block;font-size:10px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
         .inp{width:100%;padding:12px 14px;background:var(--input);border:1.5px solid var(--border);border-radius:10px;color:var(--t1);font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:.25s}
         .inp:focus{border-color:rgba(99,102,241,.5);box-shadow:0 0 0 3px rgba(99,102,241,.12)}
         .inp::placeholder{color:var(--t3)}
 
-        /* Format */
         .fmt-row{display:flex;gap:8px;margin:14px 0}
         .fmt-btn{flex:1;padding:10px;background:var(--input);border:1.5px solid var(--border);border-radius:9px;color:var(--t2);font-family:'Inter',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:.25s;text-align:center}
         .fmt-btn:hover{border-color:var(--border-h);color:var(--t1)}
         .fmt-btn.on{background:rgba(99,102,241,.1);border-color:rgba(99,102,241,.35);color:var(--accent2)}
 
-        /* Top buttons */
         .top-btns{display:flex;gap:8px;margin-top:14px}
-        .btn{padding:11px 16px;border:none;border-radius:9px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:5px}
+        .btn{padding:11px 16px;border:none;border-radius:9px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
         .btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.12)}
-        .btn:disabled{opacity:.25;cursor:not-allowed}
-        .btn-primary{background:linear-gradient(135deg,#6366f1,#7c3aed);color:#fff;flex:2;justify-content:center;box-shadow:0 4px 18px rgba(99,102,241,.28)}
-        .btn-green{background:rgba(34,197,94,.12);color:var(--green);border:1px solid rgba(34,197,94,.2);flex:1;justify-content:center}
-        .btn-red{background:rgba(239,68,68,.12);color:var(--red);border:1px solid rgba(239,68,68,.2);flex:1;justify-content:center}
+        .btn:disabled{opacity:.25;cursor:not-allowed;transform:none}
+        .btn-primary{background:linear-gradient(135deg,#6366f1,#7c3aed);color:#fff;flex:1;box-shadow:0 4px 18px rgba(99,102,241,.28)}
 
         /* Spinner */
-        .spinner{display:none;text-align:center;padding:20px;color:var(--t2);font-size:13px}
+        .spinner{display:none;text-align:center;padding:18px;color:var(--t2);font-size:13px}
         .spinner.on{display:block}
         @keyframes spin{100%{transform:rotate(360deg)}}
-        .spin-icon{display:inline-block;animation:spin 1s linear infinite;margin-right:6px}
+        .si{display:inline-block;animation:spin 1s linear infinite;margin-right:4px}
 
-        /* Video list */
-        .vlist{margin-top:14px}
-        .vlist-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-        .vlist-hdr span{font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.7px}
-        .vlist-count{font-size:12px;color:var(--t2)}
+        /* Playlist header */
+        .plist-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+        .plist-title{font-size:13px;font-weight:600}
+        .plist-count{font-size:12px;color:var(--t2)}
+        .plist-dl-all{padding:6px 14px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;border-radius:8px;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:.2s;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+        .plist-dl-all:hover{filter:brightness(1.1);transform:translateY(-1px)}
 
         /* Video item */
-        .vitem{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--input);border:1px solid var(--border);border-radius:10px;margin-bottom:7px;transition:border-color .2s}
+        .vlist{margin-top:14px}
+        .vitem{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--input);border:1px solid var(--border);border-radius:10px;margin-bottom:6px;transition:border-color .2s}
         .vitem:hover{border-color:var(--border-h)}
-        .vnum{font-size:11px;font-weight:700;color:var(--t3);min-width:24px;text-align:center}
-        .vinfo{flex:1;min-width:0}
-        .vtitle{font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-        .vprog-row{display:flex;align-items:center;gap:8px;margin-top:4px}
-        .vprog-track{flex:1;height:3px;background:rgba(255,255,255,.04);border-radius:2px;overflow:hidden}
-        .vprog-fill{height:100%;width:0%;background:linear-gradient(90deg,#6366f1,#22d3ee);border-radius:2px;transition:width .4s}
-        .vprog-text{font-size:10px;color:var(--t3);min-width:60px;text-align:right}
+        .vnum{font-size:11px;font-weight:700;color:var(--t3);min-width:22px;text-align:center}
+        .vtitle{font-size:13px;font-weight:500;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-        /* Video action buttons */
-        .vbtns{display:flex;gap:4px;flex-shrink:0}
-        .vbtn{width:32px;height:32px;border:1px solid var(--border);border-radius:7px;background:transparent;color:var(--t2);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
-        .vbtn:hover:not(:disabled){border-color:var(--border-h);color:var(--t1);background:rgba(255,255,255,.03)}
-        .vbtn:disabled{opacity:.2;cursor:not-allowed}
-        .vbtn-dl{color:var(--accent2);border-color:rgba(99,102,241,.2)}
-        .vbtn-dl:hover:not(:disabled){background:rgba(99,102,241,.1)}
-        .vbtn-pause{color:var(--yellow);border-color:rgba(234,179,8,.2)}
-        .vbtn-resume{color:var(--green);border-color:rgba(34,197,94,.2)}
-        .vbtn-stop{color:var(--red);border-color:rgba(239,68,68,.2)}
-        .vbtn-save{color:var(--green);border-color:rgba(34,197,94,.2)}
-        .vbtn-save:hover{background:rgba(34,197,94,.1)}
+        /* Download button per video */
+        .vdl-btn{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:rgba(99,102,241,.12);color:var(--accent2);border:1px solid rgba(99,102,241,.2);border-radius:7px;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;transition:.2s;white-space:nowrap;flex-shrink:0}
+        .vdl-btn:hover{background:rgba(99,102,241,.2);transform:translateY(-1px)}
+        .vdl-btn.loading{opacity:.6;cursor:wait}
 
-        /* Status badges */
-        .vbadge{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:2px 6px;border-radius:4px;margin-left:6px}
-        .vb-idle{background:rgba(74,74,96,.15);color:var(--t3)}
-        .vb-queued{background:rgba(99,102,241,.1);color:var(--accent2)}
-        .vb-downloading{background:rgba(99,102,241,.12);color:var(--accent2)}
-        .vb-paused{background:rgba(234,179,8,.12);color:var(--yellow)}
-        .vb-done{background:rgba(34,197,94,.12);color:var(--green)}
-        .vb-error{background:rgba(239,68,68,.12);color:var(--red)}
-        .vb-stopped{background:rgba(239,68,68,.1);color:var(--red)}
+        /* Status indicator */
+        .vstatus{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;margin-left:4px;display:none}
+        .vstatus.show{display:inline}
+        .vstatus.dl{background:rgba(99,102,241,.12);color:var(--accent2)}
+        .vstatus.done{background:rgba(34,197,94,.12);color:var(--green)}
+        .vstatus.err{background:rgba(239,68,68,.12);color:var(--red)}
 
-        /* Download all zip */
-        .zip-row{margin-top:12px;text-align:center;display:none}
-        .zip-row.on{display:block}
-        .btn-zip{padding:10px 24px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;border-radius:9px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
-        .btn-zip:hover{filter:brightness(1.1);transform:translateY(-1px)}
+        .footer{text-align:center;margin-top:24px;font-size:11px;color:var(--t3)}
 
-        .footer{text-align:center;margin-top:20px;font-size:11px;color:var(--t3)}
-
-        @media(max-width:500px){
-            .wrap{padding:20px 10px}
-            .card{padding:18px 14px}
-            .vtitle{font-size:12px}
-        }
+        @media(max-width:500px){.wrap{padding:20px 10px}.card{padding:18px 14px}}
     </style>
 </head>
 <body>
@@ -116,12 +87,16 @@
     <div class="hdr">
         <div class="logo">▶</div>
         <h1>YT Downloader</h1>
-        <p>Playlist atau single video — download MP4 / MP3 ke browser</p>
+        <p>Playlist atau single video — langsung ke browser</p>
+        <div class="badge-info">⚡ Zero storage — server tidak menyimpan file apapun</div>
     </div>
 
     <div class="card">
         <label class="lbl">YouTube URL</label>
-        <input type="text" id="urlInput" class="inp" placeholder="https://youtube.com/watch?v=... atau playlist?list=...">
+        <div style="display:flex;gap:8px">
+            <input type="text" id="urlInput" class="inp" placeholder="https://youtube.com/watch?v=... atau playlist?list=..." style="flex:1">
+            <button onclick="pasteUrl()" id="btnPaste" title="Paste dari clipboard" style="padding:0 14px;background:var(--input);border:1.5px solid var(--border);border-radius:10px;color:var(--t2);font-size:18px;cursor:pointer;transition:.25s;flex-shrink:0" onmouseover="this.style.borderColor='rgba(255,255,255,0.15)';this.style.color='var(--t1)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--t2)'">📋</button>
+        </div>
 
         <label class="lbl" style="margin-top:14px">Format</label>
         <div class="fmt-row">
@@ -130,21 +105,26 @@
         </div>
 
         <div class="top-btns">
-            <button class="btn btn-primary" id="btnFetch" onclick="fetchPlaylist()">🔍 Fetch Playlist</button>
-            <button class="btn btn-green" id="btnDlAll" onclick="downloadAll()" disabled>⬇ All</button>
-            <button class="btn btn-red" id="btnStopAll" onclick="stopAll()" disabled>⏹ Stop All</button>
+            <button class="btn btn-primary" id="btnFetch" onclick="fetchPlaylist()">🔍 Fetch</button>
         </div>
     </div>
 
-    <div class="spinner" id="spinner"><span class="spin-icon">⏳</span> Fetching playlist info...</div>
+    <div class="spinner" id="spinner"><span class="si">⏳</span> Fetching info...</div>
 
-    <div id="videoList"></div>
-
-    <div class="zip-row" id="zipRow">
-        <button class="btn-zip" onclick="downloadZip()">📦 Download All as ZIP</button>
+    <div id="playlistSection" style="display:none">
+        <div class="card">
+            <div class="plist-hdr">
+                <span class="plist-title" id="plistTitle">Playlist</span>
+                <span class="plist-count" id="plistCount"></span>
+            </div>
+            <div id="dlAllRow" style="margin-bottom:12px;display:none">
+                <button class="plist-dl-all" onclick="downloadAll()">⬇ Download All</button>
+            </div>
+            <div class="vlist" id="videoList"></div>
+        </div>
     </div>
 
-    <div class="footer">Files download directly to your browser</div>
+    <div class="footer">File langsung masuk ke folder Downloads browser kamu</div>
 </div>
 
 <script>
@@ -155,18 +135,6 @@ let videos = [];
 async function init() {
     const r = await fetch('/api/session', {method:'POST'});
     SID = (await r.json()).session_id;
-    connectSSE();
-}
-
-function connectSSE() {
-    const es = new EventSource(`/api/events?session_id=${SID}`);
-    es.onmessage = e => {
-        const d = JSON.parse(e.data);
-        if (d.type === 'ping') return;
-        if (d.type === 'update' && d.video) updateVideo(d.video);
-        if (d.type === 'refresh' && d.videos) { videos = d.videos; renderAll(); }
-    };
-    es.onerror = () => { es.close(); setTimeout(connectSSE, 3000); };
 }
 
 function setFmt(f) {
@@ -174,14 +142,29 @@ function setFmt(f) {
     document.querySelectorAll('.fmt-btn').forEach(b => b.classList.toggle('on', b.dataset.f === f));
 }
 
+async function pasteUrl() {
+    try {
+        const text = await navigator.clipboard.readText();
+        document.getElementById('urlInput').value = text.trim();
+        // Flash effect
+        const btn = document.getElementById('btnPaste');
+        btn.textContent = '✅';
+        setTimeout(() => btn.textContent = '📋', 1200);
+    } catch(e) {
+        // Fallback: focus input so user can Ctrl+V
+        document.getElementById('urlInput').focus();
+        document.getElementById('urlInput').select();
+    }
+}
+
 async function fetchPlaylist() {
     const url = document.getElementById('urlInput').value.trim();
-    if (!url) return alert('Enter a YouTube URL');
+    if (!url) return alert('Masukkan URL YouTube');
 
+    document.getElementById('playlistSection').style.display = 'none';
     document.getElementById('spinner').classList.add('on');
-    document.getElementById('videoList').innerHTML = '';
-    document.getElementById('zipRow').classList.remove('on');
     document.getElementById('btnFetch').disabled = true;
+    document.getElementById('videoList').innerHTML = '';
 
     try {
         const r = await fetch('/api/fetch', {
@@ -192,9 +175,12 @@ async function fetchPlaylist() {
         if (!r.ok) { alert(data.error || 'Error'); return; }
 
         videos = data.videos;
-        renderAll();
-        document.getElementById('btnDlAll').disabled = false;
-        document.getElementById('btnStopAll').disabled = false;
+        document.getElementById('plistTitle').textContent = data.playlist_title;
+        document.getElementById('plistCount').textContent = `${data.count} video`;
+        document.getElementById('dlAllRow').style.display = data.count > 1 ? 'block' : 'none';
+
+        renderVideoList();
+        document.getElementById('playlistSection').style.display = 'block';
     } catch(e) {
         alert('Error: ' + e.message);
     } finally {
@@ -203,103 +189,51 @@ async function fetchPlaylist() {
     }
 }
 
-function renderAll() {
+function renderVideoList() {
     const c = document.getElementById('videoList');
     c.innerHTML = '';
     videos.forEach((v, i) => {
-        c.appendChild(createVideoEl(v, i));
+        const div = document.createElement('div');
+        div.className = 'vitem';
+        div.id = 'vi-' + v.id;
+
+        const title = v.title.length > 55 ? v.title.substring(0,55)+'...' : v.title;
+        const streamUrl = `/api/stream/${SID}/${v.id}?fmt=${fmt}`;
+
+        div.innerHTML = `
+            <span class="vnum">${i+1}</span>
+            <span class="vtitle">${title}<span class="vstatus" id="st-${v.id}"></span></span>
+            <a class="vdl-btn" href="${streamUrl}" download id="btn-${v.id}"
+               onclick="onDlClick('${v.id}', this)">⬇ Save</a>
+        `;
+        c.appendChild(div);
     });
-    checkZip();
 }
 
-function createVideoEl(v, i) {
-    const div = document.createElement('div');
-    div.className = 'vitem';
-    div.id = 'v-' + v.id;
+function onDlClick(vid, el) {
+    // Mark as downloading
+    const st = document.getElementById('st-' + vid);
+    st.textContent = 'Downloading...';
+    st.className = 'vstatus show dl';
+    el.classList.add('loading');
 
-    const shortTitle = v.title.length > 50 ? v.title.substring(0, 50) + '...' : v.title;
-    const badge = `<span class="vbadge vb-${v.status}">${v.status}</span>`;
-    const progW = (v.progress || 0) + '%';
-    const progTxt = v.speed ? `${Math.round(v.progress)}% · ${v.speed}` : (v.progress > 0 ? Math.round(v.progress)+'%' : '');
-
-    div.innerHTML = `
-        <span class="vnum">${i+1}</span>
-        <div class="vinfo">
-            <div class="vtitle">${shortTitle}${badge}</div>
-            <div class="vprog-row">
-                <div class="vprog-track"><div class="vprog-fill" style="width:${progW}"></div></div>
-                <span class="vprog-text">${progTxt}</span>
-            </div>
-        </div>
-        <div class="vbtns">
-            ${btnHtml(v)}
-        </div>
-    `;
-    return div;
+    // After a few seconds assume downloading started (browser handles the rest)
+    setTimeout(() => {
+        st.textContent = 'Saving...';
+        st.className = 'vstatus show done';
+        el.classList.remove('loading');
+    }, 3000);
 }
 
-function btnHtml(v) {
-    if (v.status === 'idle' || v.status === 'stopped' || v.status === 'error') {
-        return `<button class="vbtn vbtn-dl" onclick="dlOne('${v.id}')" title="Download">⬇</button>`;
-    }
-    if (v.status === 'downloading' || v.status === 'queued') {
-        return `
-            <button class="vbtn vbtn-pause" onclick="pauseOne('${v.id}')" title="Pause">⏸</button>
-            <button class="vbtn vbtn-stop" onclick="stopOne('${v.id}')" title="Stop">⏹</button>
-        `;
-    }
-    if (v.status === 'paused') {
-        return `
-            <button class="vbtn vbtn-resume" onclick="resumeOne('${v.id}')" title="Resume">▶</button>
-            <button class="vbtn vbtn-stop" onclick="stopOne('${v.id}')" title="Stop">⏹</button>
-        `;
-    }
-    if (v.status === 'done') {
-        return `<a class="vbtn vbtn-save" href="/api/file/${SID}/${encodeURIComponent(v.filename)}" download title="Save">💾</a>`;
-    }
-    return '';
+function downloadAll() {
+    // Trigger download for each video sequentially with delay
+    videos.forEach((v, i) => {
+        setTimeout(() => {
+            const btn = document.getElementById('btn-' + v.id);
+            if (btn) btn.click();
+        }, i * 1500); // 1.5s apart to avoid overwhelming browser
+    });
 }
-
-function updateVideo(v) {
-    const idx = videos.findIndex(x => x.id === v.id);
-    if (idx === -1) return;
-    videos[idx] = v;
-
-    const el = document.getElementById('v-' + v.id);
-    if (el) {
-        const newEl = createVideoEl(v, idx);
-        el.replaceWith(newEl);
-    }
-    checkZip();
-}
-
-function checkZip() {
-    const done = videos.filter(v => v.status === 'done').length;
-    document.getElementById('zipRow').classList.toggle('on', done >= 2);
-}
-
-async function post(endpoint, body={}) {
-    body.session_id = SID;
-    return fetch(endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
-}
-
-async function dlOne(id) { await post('/api/download-video', {video_id:id}); }
-async function pauseOne(id) { await post('/api/pause-video', {video_id:id}); }
-async function resumeOne(id) { await post('/api/resume-video', {video_id:id}); }
-async function stopOne(id) { await post('/api/stop-video', {video_id:id}); }
-async function downloadAll() { await post('/api/download-all-videos'); }
-async function stopAll() { await post('/api/stop-all'); }
-function downloadZip() { window.location.href = `/api/download-zip/${SID}`; }
-
-// Backup poll
-setInterval(async () => {
-    if (!SID || videos.length === 0) return;
-    try {
-        const r = await fetch(`/api/state?session_id=${SID}`);
-        const d = await r.json();
-        if (d.videos) { videos = d.videos; renderAll(); }
-    } catch{}
-}, 4000);
 
 init();
 </script>
