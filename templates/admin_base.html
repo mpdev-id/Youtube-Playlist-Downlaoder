@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin{% endblock %} — YT Downloader</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.8/dist/lottie-player.js"></script>
+    <style>
+        /* ── White Purple Soft ── */
+        :root, [data-theme="light"] {
+            --p: 258 90% 66%;
+            --pc: 0 0% 100%;
+            --s: 280 65% 72%;
+            --sc: 0 0% 100%;
+            --a: 270 50% 88%;
+            --ac: 258 60% 35%;
+            --n: 250 20% 92%;
+            --nc: 250 40% 25%;
+            --b1: 0 0% 100%;
+            --b2: 260 60% 98%;
+            --b3: 258 50% 94%;
+            --bc: 258 40% 20%;
+            --in: 218 91% 60%;
+            --inc: 0 0% 100%;
+            --su: 142 71% 45%;
+            --suc: 0 0% 100%;
+            --wa: 38 92% 50%;
+            --wac: 0 0% 100%;
+            --er: 0 72% 51%;
+            --erc: 0 0% 100%;
+            --rounded-box: 1rem;
+            --rounded-btn: 0.6rem;
+            --rounded-badge: 1.9rem;
+            --animation-btn: 0.2s;
+            --animation-input: 0.2s;
+            --btn-focus-scale: 0.97;
+            --border-btn: 1px;
+            --tab-border: 1px;
+            --tab-radius: 0.5rem;
+        }
+
+        html, body { background: #f9f7ff !important; }
+
+        /* Sidebar override to white purple soft */
+        .drawer-side aside {
+            background: #ffffff !important;
+            border-right: 1px solid #ede9fe !important;
+        }
+        .drawer-side .sidebar-border {
+            border-color: #ede9fe !important;
+        }
+
+        .animate-fadein { animation: fadein .4s ease; }
+        @keyframes fadein { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+    </style>
+</head>
+<body class="min-h-screen bg-base-200">
+
+<!-- Mobile drawer -->
+<div class="drawer lg:drawer-open">
+  <input id="drawer-toggle" type="checkbox" class="drawer-toggle">
+
+  <div class="drawer-content flex flex-col min-h-screen">
+    <!-- Navbar mobile -->
+    <div class="navbar bg-base-100 lg:hidden shadow-sm px-3">
+      <label for="drawer-toggle" class="btn btn-ghost btn-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </label>
+      <span class="font-bold text-primary ml-2">⚙ Admin</span>
+    </div>
+
+    <!-- Page content -->
+    <main class="flex-1 p-4 lg:p-8 animate-fadein">
+      {% if msg_success %}
+      <div class="alert alert-success mb-4 animate-fadein"><span>{{ msg_success }}</span></div>
+      {% endif %}
+      {% if msg_error %}
+      <div class="alert alert-error mb-4 animate-fadein"><span>{{ msg_error }}</span></div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="drawer-side z-40">
+    <label for="drawer-toggle" class="drawer-overlay"></label>
+    <aside class="w-60 min-h-full bg-base-100 flex flex-col">
+      <!-- Logo -->
+      <div class="flex items-center gap-3 px-5 py-5 border-b border-base-300">
+        <lottie-player src="https://assets9.lottiefiles.com/packages/lf20_m9zragkd.json"
+          background="transparent" speed="1" style="width:40px;height:40px" loop autoplay>
+        </lottie-player>
+        <div>
+          <div class="font-bold text-sm text-primary">YT Downloader</div>
+          <div class="text-xs text-base-content/40">Admin Panel</div>
+        </div>
+      </div>
+
+      <!-- Menu -->
+      <ul class="menu menu-sm px-3 py-4 flex-1 gap-1">
+        <li class="menu-title text-xs opacity-40">Dashboard</li>
+        <li>
+          <a href="/dzakiaira/dashboard" class="{% block nav_analytics %}{% endblock %}">
+            <lottie-player src="https://assets4.lottiefiles.com/packages/lf20_qp1q7mct.json"
+              background="transparent" speed="0.8" style="width:22px;height:22px" loop autoplay>
+            </lottie-player>
+            Analytics
+          </a>
+        </li>
+        <li class="menu-title text-xs opacity-40 mt-2">Pengaturan</li>
+        <li>
+          <a href="/dzakiaira/seo" class="{% block nav_seo %}{% endblock %}">
+            <lottie-player src="https://assets3.lottiefiles.com/packages/lf20_jcikwtux.json"
+              background="transparent" speed="1" style="width:22px;height:22px" loop autoplay>
+            </lottie-player>
+            SEO Settings
+          </a>
+        </li>
+        <li>
+          <a href="/dzakiaira/ads" class="{% block nav_ads %}{% endblock %}">
+            <lottie-player src="https://assets7.lottiefiles.com/packages/lf20_nksk3k5y.json"
+              background="transparent" speed="1" style="width:22px;height:22px" loop autoplay>
+            </lottie-player>
+            Ad Management
+          </a>
+        </li>
+        <li>
+          <a href="/dzakiaira/settings" class="{% block nav_settings %}{% endblock %}">
+            <lottie-player src="https://assets6.lottiefiles.com/packages/lf20_5as7rnw7.json"
+              background="transparent" speed="1" style="width:22px;height:22px" loop autoplay>
+            </lottie-player>
+            Account
+          </a>
+        </li>
+        <li class="menu-title text-xs opacity-40 mt-2">Site</li>
+        <li>
+          <a href="/" target="_blank">
+            <lottie-player src="https://assets1.lottiefiles.com/packages/lf20_uu0x8lqv.json"
+              background="transparent" speed="1" style="width:22px;height:22px" loop autoplay>
+            </lottie-player>
+            View Site
+          </a>
+        </li>
+      </ul>
+
+      <!-- Logout -->
+      <div class="p-4 border-t border-base-300">
+        <a href="/dzakiaira/logout" class="btn btn-error btn-outline btn-sm w-full">
+          Logout
+        </a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>
+

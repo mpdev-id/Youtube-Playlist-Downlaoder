@@ -1,0 +1,87 @@
+{% extends "admin_base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block nav_analytics %}active bg-primary/10 text-primary{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+  <h1 class="text-2xl font-extrabold text-primary">📊 Analytics</h1>
+  <p class="text-base-content/50 text-sm mt-1">Statistik kunjungan & aktivitas</p>
+</div>
+
+<!-- Stats cards -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+  <div class="stat bg-base-100 rounded-2xl shadow-sm border border-base-300">
+    <div class="stat-figure">
+      <lottie-player src="https://assets2.lottiefiles.com/packages/lf20_qp1q7mct.json"
+        background="transparent" speed="1" style="width:48px;height:48px" loop autoplay></lottie-player>
+    </div>
+    <div class="stat-title text-xs">Total Visits</div>
+    <div class="stat-value text-primary text-3xl">{{ totals.visits }}</div>
+    <div class="stat-desc">Hari ini: {{ today.get('visits', 0) }}</div>
+  </div>
+  <div class="stat bg-base-100 rounded-2xl shadow-sm border border-base-300">
+    <div class="stat-figure">
+      <lottie-player src="https://assets3.lottiefiles.com/packages/lf20_jcikwtux.json"
+        background="transparent" speed="1" style="width:48px;height:48px" loop autoplay></lottie-player>
+    </div>
+    <div class="stat-title text-xs">Fetches</div>
+    <div class="stat-value text-secondary text-3xl">{{ totals.fetches }}</div>
+    <div class="stat-desc">Hari ini: {{ today.get('fetches', 0) }}</div>
+  </div>
+  <div class="stat bg-base-100 rounded-2xl shadow-sm border border-base-300">
+    <div class="stat-figure">
+      <lottie-player src="https://assets5.lottiefiles.com/packages/lf20_szlepvdh.json"
+        background="transparent" speed="1" style="width:48px;height:48px" loop autoplay></lottie-player>
+    </div>
+    <div class="stat-title text-xs">Downloads</div>
+    <div class="stat-value text-success text-3xl">{{ totals.downloads }}</div>
+    <div class="stat-desc">Hari ini: {{ today.get('downloads', 0) }}</div>
+  </div>
+  <div class="stat bg-base-100 rounded-2xl shadow-sm border border-base-300">
+    <div class="stat-figure">
+      <lottie-player src="https://assets6.lottiefiles.com/packages/lf20_5as7rnw7.json"
+        background="transparent" speed="1" style="width:48px;height:48px" loop autoplay></lottie-player>
+    </div>
+    <div class="stat-title text-xs">Unique IPs</div>
+    <div class="stat-value text-warning text-3xl">{{ totals.unique_ips | length }}</div>
+    <div class="stat-desc">Hari ini: {{ today.get('unique_ips', []) | length }}</div>
+  </div>
+</div>
+
+<!-- Chart -->
+<div class="card bg-base-100 shadow-sm border border-base-300">
+  <div class="card-body">
+    <h2 class="card-title text-sm text-base-content/60">📈 Aktivitas 14 Hari Terakhir</h2>
+    <div style="position:relative;height:240px">
+      <canvas id="chart"></canvas>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+const ctx = document.getElementById('chart').getContext('2d');
+new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: {{ chart_labels | safe }},
+    datasets: [
+      {label:'Visits', data:{{ chart_visits | safe }}, borderColor:'#bd93f9', backgroundColor:'rgba(189,147,249,.08)', tension:.4, pointRadius:3},
+      {label:'Fetches', data:{{ chart_fetches | safe }}, borderColor:'#8be9fd', backgroundColor:'rgba(139,233,253,.06)', tension:.4, pointRadius:3},
+      {label:'Downloads', data:{{ chart_downloads | safe }}, borderColor:'#50fa7b', backgroundColor:'rgba(80,250,123,.06)', tension:.4, pointRadius:3},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{labels:{color:'#f8f8f2',font:{family:'Inter',size:11}}}},
+    scales:{
+      x:{ticks:{color:'#6272a4',font:{size:10}},grid:{color:'rgba(255,255,255,.04)'}},
+      y:{ticks:{color:'#6272a4',font:{size:10}},grid:{color:'rgba(255,255,255,.04)'},beginAtZero:true}
+    }
+  }
+});
+</script>
+{% endblock %}
+

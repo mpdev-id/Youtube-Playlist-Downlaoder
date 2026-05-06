@@ -1,0 +1,43 @@
+{% extends "admin_base.html" %}
+{% block title %}Account{% endblock %}
+{% block nav_settings %}active bg-primary/10 text-primary{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+  <h1 class="text-2xl font-extrabold text-primary">🔒 Account Settings</h1>
+  <p class="text-base-content/50 text-sm mt-1">Ganti kredensial admin</p>
+</div>
+
+{% if msg %}<div class="alert alert-success mb-4 animate-fadein"><span>{{ msg }}</span></div>{% endif %}
+
+<form method="POST" class="max-w-md space-y-4">
+  <div class="card bg-base-100 shadow-sm border border-base-300">
+    <div class="card-body gap-4">
+      <h2 class="card-title text-sm">
+        <lottie-player src="https://assets6.lottiefiles.com/packages/lf20_5as7rnw7.json"
+          background="transparent" speed="1" style="width:28px;height:28px" loop autoplay></lottie-player>
+        Ganti Kredensial
+      </h2>
+      <div class="form-control">
+        <label class="label"><span class="label-text text-xs font-bold uppercase tracking-wider opacity-60">Username</span></label>
+        <input class="input input-bordered" name="username" value="{{ settings.admin.username }}" autocomplete="username">
+      </div>
+      <div class="form-control">
+        <label class="label"><span class="label-text text-xs font-bold uppercase tracking-wider opacity-60">Password Baru</span></label>
+        <input type="password" class="input input-bordered" name="password" placeholder="Kosongkan jika tidak ingin ganti" autocomplete="new-password">
+        <label class="label"><span class="label-text-alt opacity-40">Min 8 karakter disarankan</span></label>
+      </div>
+      <div class="alert alert-warning text-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+        <span>Segera ganti password default <strong>admin123</strong>!</span>
+      </div>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary w-full">
+    <lottie-player src="https://assets6.lottiefiles.com/packages/lf20_5as7rnw7.json"
+      background="transparent" speed="2" style="width:24px;height:24px" loop autoplay></lottie-player>
+    Save Settings
+  </button>
+</form>
+{% endblock %}
+

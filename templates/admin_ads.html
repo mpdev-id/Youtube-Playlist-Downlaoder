@@ -1,0 +1,72 @@
+{% extends "admin_base.html" %}
+{% block title %}Ad Management{% endblock %}
+{% block nav_ads %}active bg-primary/10 text-primary{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+  <h1 class="text-2xl font-extrabold text-primary">📣 Ad Management</h1>
+  <p class="text-base-content/50 text-sm mt-1">Kelola iklan di semua posisi halaman</p>
+</div>
+
+{% if msg %}<div class="alert alert-success mb-4 animate-fadein"><span>{{ msg }}</span></div>{% endif %}
+
+<div class="alert alert-info mb-4 text-sm">
+  <lottie-player src="https://assets7.lottiefiles.com/packages/lf20_nksk3k5y.json"
+    background="transparent" speed="1" style="width:28px;height:28px" loop autoplay></lottie-player>
+  <span>Sidebar kiri/kanan hanya muncul di layar ≥1100px. Kosongkan field untuk menonaktifkan posisi tersebut.</span>
+</div>
+
+<form method="POST" class="space-y-4 max-w-2xl">
+
+  <!-- Global toggle -->
+  <div class="card bg-base-100 shadow-sm border border-base-300">
+    <div class="card-body">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <lottie-player src="https://assets7.lottiefiles.com/packages/lf20_nksk3k5y.json"
+            background="transparent" speed="1" style="width:32px;height:32px" loop autoplay></lottie-player>
+          <div>
+            <div class="font-semibold">Tampilkan Semua Iklan</div>
+            <div class="text-xs opacity-50">Aktifkan/nonaktifkan semua slot iklan</div>
+          </div>
+        </div>
+        <input type="checkbox" name="enabled" class="toggle toggle-primary" {% if ads.enabled %}checked{% endif %}>
+      </div>
+      <div class="form-control mt-3">
+        <label class="label"><span class="label-text text-xs font-bold uppercase tracking-wider opacity-60">AdSense Publisher ID</span></label>
+        <input class="input input-bordered input-sm" name="adsense_publisher_id" value="{{ ads.adsense_publisher_id }}" placeholder="pub-XXXXXXXXXXXXXXXX">
+      </div>
+    </div>
+  </div>
+
+  {% set slots = [
+    ('top_ad_html', ads.top_ad_html, '▲ TOP', 'top', 'Muncul di atas form, semua device. Ideal: 728×90 responsive.'),
+    ('left_ad_html', ads.left_ad_html, '◄ LEFT Sidebar', 'left', 'Desktop ≥1100px saja. Lebar 140px.'),
+    ('right_ad_html', ads.right_ad_html, 'RIGHT ► Sidebar', 'right', 'Desktop ≥1100px saja. Lebar 140px.'),
+    ('bottom_ad_html', ads.bottom_ad_html, '▼ BOTTOM', 'bottom', 'Muncul di bawah list video, semua device.'),
+  ] %}
+
+  {% for name, value, label, pos, hint in slots %}
+  <div class="card bg-base-100 shadow-sm border border-base-300">
+    <div class="card-body gap-3">
+      <h2 class="card-title text-sm">
+        <div class="badge badge-primary badge-sm">{{ label }}</div>
+      </h2>
+      <p class="text-xs opacity-50">{{ hint }}</p>
+      <div class="form-control">
+        <label class="label"><span class="label-text text-xs font-bold uppercase tracking-wider opacity-60">HTML Iklan</span></label>
+        <textarea class="textarea textarea-bordered textarea-sm font-mono text-xs" name="{{ name }}" rows="4"
+          placeholder="<!-- Paste kode iklan AdSense atau lainnya -->">{{ value }}</textarea>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+  <button type="submit" class="btn btn-primary w-full">
+    <lottie-player src="https://assets6.lottiefiles.com/packages/lf20_5as7rnw7.json"
+      background="transparent" speed="2" style="width:24px;height:24px" loop autoplay></lottie-player>
+    Save Ad Settings
+  </button>
+</form>
+{% endblock %}
+

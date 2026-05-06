@@ -1,0 +1,102 @@
+{% extends "admin_base.html" %}
+{% block title %}SEO Settings{% endblock %}
+{% block nav_seo %}active bg-primary/10 text-primary{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+  <h1 class="text-2xl font-extrabold text-primary">🔍 SEO Settings</h1>
+  <p class="text-base-content/50 text-sm mt-1">Optimasi mesin pencari & social media preview</p>
+</div>
+
+{% if msg %}<div class="alert alert-success mb-4 animate-fadein"><span>{{ msg }}</span></div>{% endif %}
+
+<form method="POST" class="space-y-4 max-w-2xl">
+
+  <!-- Basic SEO -->
+  <div class="card bg-base-100 shadow-sm border border-base-300">
+    <div class="card-body gap-4">
+      <h2 class="card-title text-sm">
+        <lottie-player src="https://assets7.lottiefiles.com/packages/lf20_jcikwtux.json"
+          background="transparent" speed="1" style="width:28px;height:28px" loop autoplay></lottie-player>
+        Basic SEO
+      </h2>
+      <div class="form-control">
+        <label class="label"><span class="label-text text-xs font-bold uppercase tracking-wider opacity-60">Site Title</span></label>
+        <input class="input input-bordered input-sm" name="site_title" value="{{ seo.site_title }}">
+        <label class="label"><span class="label-text-alt opacity-40">{{ seo.site_title|length }}/60 chars</span></label>
+      </div>
+      <div class="form-control">
+        <label class="label"><span class="label-text text-xs font-bold uppercase tracking-wider opacity-60">Meta Description</span></label>
+        <textarea class="textarea textarea-bordered textarea-sm" name="meta_description" rows="3">{{ seo.meta_description }}</textarea>
+        <label class="label"><span class="label-text-alt opacity-40">Ideal 150–160 chars ({{ seo.meta_description|length }} chars)</span></label>
+      </div>
+      <div class="form-control">
+        <label class="label"><span class="label-text text-xs font-bold uppercase tracking-wider opacity-60">Meta Keywords</span></label>
+        <input class="input input-bordered input-sm" name="meta_keywords" value="{{ seo.meta_keywords }}" placeholder="keyword1, keyword2">
+      </div>
+      <div class="form-control">
+        <label class="label"><span class="label-text text-xs font-bold uppercase tracking-wider opacity-60">Robots</span></label>
+        <select class="select select-bordered select-sm" name="robots">
+          {% for opt in ['index, follow','noindex, nofollow','index, nofollow','noindex, follow'] %}
+          <option {% if seo.robots == opt %}selected{% endif %}>{{ opt }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-control">
+        <label class="label"><span class="label-text text-xs font-bold uppercase tracking-wider opacity-60">Canonical URL</span></label>
+        <input class="input input-bordered input-sm" name="canonical_url" value="{{ seo.canonical_url }}" placeholder="https://yourdomain.com">
+      </div>
+    </div>
+  </div>
+
+  <!-- Open Graph -->
+  <div class="card bg-base-100 shadow-sm border border-base-300">
+    <div class="card-body gap-4">
+      <h2 class="card-title text-sm">
+        <lottie-player src="https://assets1.lottiefiles.com/packages/lf20_uu0x8lqv.json"
+          background="transparent" speed="1" style="width:28px;height:28px" loop autoplay></lottie-player>
+        Open Graph (Social Media)
+      </h2>
+      <div class="form-control">
+        <label class="label"><span class="label-text text-xs font-bold uppercase tracking-wider opacity-60">OG Title</span></label>
+        <input class="input input-bordered input-sm" name="og_title" value="{{ seo.og_title }}">
+      </div>
+      <div class="form-control">
+        <label class="label"><span class="label-text text-xs font-bold uppercase tracking-wider opacity-60">OG Description</span></label>
+        <textarea class="textarea textarea-bordered textarea-sm" name="og_description" rows="2">{{ seo.og_description }}</textarea>
+      </div>
+      <div class="form-control">
+        <label class="label"><span class="label-text text-xs font-bold uppercase tracking-wider opacity-60">OG Image URL</span></label>
+        <input class="input input-bordered input-sm" name="og_image" value="{{ seo.og_image }}" placeholder="https://yourdomain.com/og.jpg">
+        <label class="label"><span class="label-text-alt opacity-40">Ideal: 1200×630px</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analytics -->
+  <div class="card bg-base-100 shadow-sm border border-base-300">
+    <div class="card-body gap-4">
+      <h2 class="card-title text-sm">
+        <lottie-player src="https://assets4.lottiefiles.com/packages/lf20_qp1q7mct.json"
+          background="transparent" speed="1" style="width:28px;height:28px" loop autoplay></lottie-player>
+        Analytics Integration
+      </h2>
+      <div class="form-control">
+        <label class="label"><span class="label-text text-xs font-bold uppercase tracking-wider opacity-60">Google Tag Manager ID</span></label>
+        <input class="input input-bordered input-sm" name="google_tag_id" value="{{ seo.google_tag_id }}" placeholder="GTM-XXXXXXX">
+      </div>
+      <div class="form-control">
+        <label class="label"><span class="label-text text-xs font-bold uppercase tracking-wider opacity-60">Google Analytics ID (GA4)</span></label>
+        <input class="input input-bordered input-sm" name="google_analytics_id" value="{{ seo.google_analytics_id }}" placeholder="G-XXXXXXXXXX">
+      </div>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary w-full">
+    <lottie-player src="https://assets6.lottiefiles.com/packages/lf20_5as7rnw7.json"
+      background="transparent" speed="2" style="width:24px;height:24px" loop autoplay></lottie-player>
+    Save SEO Settings
+  </button>
+</form>
+{% endblock %}
+

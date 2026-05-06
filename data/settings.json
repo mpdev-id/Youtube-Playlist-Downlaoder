@@ -1,0 +1,26 @@
+{
+  "admin": {
+    "username": "mnprasetya",
+    "password_hash": "1d21b616d1189a0f47944856ec1baaf1fe82fb14d4028e43f765b6d52ca28b10"
+  },
+  "seo": {
+    "site_title": "YT Downloader - Free YouTube Video & Playlist Downloader",
+    "meta_description": "Download YouTube videos and playlists for free. Supports MP4 HD and MP3 audio. No signup required.",
+    "meta_keywords": "youtube downloader, download youtube, playlist downloader, mp3 youtube, free video downloader",
+    "og_title": "YT Downloader - Free YouTube Downloader",
+    "og_description": "Download YouTube videos and playlists instantly. MP4 HD or MP3.",
+    "og_image": "",
+    "robots": "index, follow",
+    "canonical_url": "",
+    "google_analytics_id": "",
+    "google_tag_id": ""
+  },
+  "ads": {
+    "enabled": true,
+    "left_ad_html": "",
+    "right_ad_html": "",
+    "bottom_ad_html": "",
+    "top_ad_html": "",
+    "adsense_publisher_id": ""
+  }
+}
